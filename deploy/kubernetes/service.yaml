@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ml-capstone-service
+  labels:
+    app: ml-capstone
+spec:
+  type: ClusterIP
+  selector:
+    app: ml-capstone
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+  
+    

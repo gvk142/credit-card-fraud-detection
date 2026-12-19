@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment 
+metadata:
+  name: ml-capstone-deployment
+  labels:
+    app: ml-capstone
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ml-capstone
+  template:
+    metadata:
+      labels:
+        app: ml-capstone
+    spec:
+      containers:
+        - name: ml-capstone-container
+          image: ml-capstone-docker-image:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
