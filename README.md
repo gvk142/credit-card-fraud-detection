@@ -144,6 +144,8 @@ The container listens on port `8000`. Visit [http://localhost:8000/docs](http://
 
 The Deployment and Service manifests are templates, not a complete public deployment. The Deployment currently references the placeholder image `ml-capstone-docker-image:latest`; build and publish an image accessible to your cluster, then update the manifest. The Service is `ClusterIP`, so it is only reachable inside the cluster unless you add an ingress or another exposure method.
 
+`pod.yaml` is an optional standalone Pod example. For normal use, apply the Deployment instead; both manifests use the `app: ml-capstone` label, so applying both may cause the Deployment's ReplicaSet to manage the standalone Pod as well.
+
 The HPA in `scaler.yaml` targets `ml-capstone-deployment` and can scale it from 1 to 3 replicas when average CPU utilization reaches 50% of the requested CPU. The Deployment requests `250m` CPU per container, so this target corresponds to an average of `125m` CPU per pod. The cluster must have the Kubernetes Metrics Server available for CPU-based autoscaling.
 
 ## Training workflow
@@ -157,13 +159,13 @@ The API uses the XGBoost JSON export. Review the notebook and dataset terms befo
 - **Confirm artifacts stay in sync.** The API loads the XGBoost JSON model, uses the threshold hard-coded in `app.py`, and compares incoming values with `reference_data.csv`. When retraining, regenerate the model and reference data together, verify the validation threshold, and update the API threshold if needed.
 - **The decision threshold is currently a source-code constant.** It is not configured through an environment variable or model metadata.
 - **Local MLflow storage is not a shared production backend.** Use durable, shared tracking storage for deployments that need persistent monitoring history.
-- **Kubernetes manifests need environment-specific configuration.** In particular, the image name is a placeholder, the Service is internal-only, and the HPA target name does not currently match the Deployment.
+- **Kubernetes manifests need environment-specific configuration.** In particular, the image name is a placeholder and the Service is internal-only. The HPA target matches the Deployment name.
 - **This project is not a substitute for transaction controls or human review.** Validate the model, data rights, operational requirements, and applicable regulations before any real-world use.
 
 ## Data and responsible use
 
-The notebook references the [Kaggle Credit Card Fraud Detection dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). Review the dataset's license and usage conditions before publishing any dataset or derived data. Do not commit credentials, private customer information, or data you do not have permission to share.
+The notebook uses the [Kaggle Credit Card Fraud Detection dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). The included `reference_data.csv` is derived from that dataset. Review the dataset's license and usage conditions before redistributing the dataset or derived data. Do not commit credentials, private customer information, or data you do not have permission to share.
 
 ## License
 
-No license file is currently included. Add a license only after deciding how you want others to use, modify, and redistribute this project.
+No license file is currently included, so this repository does not specify permissions for reuse or redistribution. The dataset and derived reference data may have separate terms that are not overridden by a repository license.
