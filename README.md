@@ -27,8 +27,6 @@ The serving API uses the 30 input features `Time`, `V1` through `V28`, and `Amou
 | [`pod.yaml`](pod.yaml) | Standalone Kubernetes Pod example |
 | [`scaler.yaml`](scaler.yaml) | HPA example that scales the `ml-capstone-deployment` Deployment |
 
-The `.pkl` and `.joblib` model files are also present, but the API loads `xgboost_model.json`. Keep only the formats needed by your workflow when preparing the repository for publication.
-
 ## API
 
 Once the service is running, FastAPI's interactive documentation is available at [http://localhost:8000/docs](http://localhost:8000/docs).
